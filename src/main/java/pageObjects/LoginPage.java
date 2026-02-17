@@ -13,7 +13,6 @@ public class LoginPage {
     private final By restoreButton = By.xpath("//*[text()='Восстановить пароль']");
     private final By emailField = By.xpath("//label[contains(text(),'Email')]/../input");
     private final By passwordField = By.xpath("//input[@type='password']");
-    private final By namePage = By.xpath("//*[text()='Вход']");
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
