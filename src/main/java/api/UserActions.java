@@ -31,27 +31,26 @@ public class UserActions {
 
 
     @Step("Send POST request to /api/auth/register")
-    public Response createUser(String email, String password, String name) {
+    public Response createUser(User data) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri(BASE_URI)
-                .body(String.format("{\"email\":\"%s\",\"password\":\"%s\",\"name\":\"%s\"}",
-                        email, password, name))
+                .body(data)
                 .when()
                 .post("/api/auth/register");
 
     }
 
+
     @Step("Send POST request to /api/auth/login")
-    public Response authorizationUser(String email, String password) {
+    public Response authorizationUser(User data) {
         return given()
                 .contentType(ContentType.JSON)
                 .baseUri(BASE_URI)
-                .body(String.format("{\"email\":\"%s\",\"password\":\"%s\"}", email, password))
+                .body(data)
                 .when()
                 .post("/api/auth/login");
     }
-
 
 
     @Step("Send DELETE request to /api/auth/user")

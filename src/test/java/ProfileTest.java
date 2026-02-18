@@ -1,9 +1,10 @@
+import api.User;
 import api.UserActions;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.*;
-import pageObjects.LoginPage;
-import pageObjects.MainPage;
-import pageObjects.ProfilePage;
+import pageobjects.LoginPage;
+import pageobjects.MainPage;
+import pageobjects.ProfilePage;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,8 +23,9 @@ public class ProfileTest extends BaseTest {
     @DisplayName("Создание тестового пользователя")
     public static void createUser() {
 
-        Response response = userActions.createUser(
-                email, CORRECT_PASSWORD, CORRECT_NAME);
+        User user = new User(email, CORRECT_PASSWORD, CORRECT_NAME);
+
+        Response response = userActions.createUser(user);
         accessToken = userActions.getAccessToken(response);
     }
 

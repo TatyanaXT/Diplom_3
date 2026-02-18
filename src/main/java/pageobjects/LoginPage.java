@@ -1,21 +1,20 @@
-package pageObjects;
+package pageobjects;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class RegisterPage {
+public class LoginPage {
+
     private WebDriver driver;
 
-    private final By registrationButton = By.className("button_button__33qZ0");
-    private final By loginButton = By.className("Auth_link__1fOlj");
-
-    private final By nameField = By.xpath("//label[contains(text(),'Имя')]/../input");
+    private final By loginButton = By.className("button_button__33qZ0");
+    private final By registrationButton = By.xpath("//*[text()='Зарегистрироваться']");
+    private final By restoreButton = By.xpath("//*[text()='Восстановить пароль']");
     private final By emailField = By.xpath("//label[contains(text(),'Email')]/../input");
     private final By passwordField = By.xpath("//input[@type='password']");
-    private final By errorText = By.xpath("//*[text()='Некорректный пароль']");
 
-    public RegisterPage(WebDriver driver) {
+    public LoginPage(WebDriver driver) {
         this.driver = driver;
     }
 
@@ -29,9 +28,9 @@ public class RegisterPage {
         driver.findElement(registrationButton).click();
     }
 
-    @Step("Ввод значения Имени")
-    public void sendName(String userName) {
-        driver.findElement(nameField).sendKeys(userName);
+    @Step("Клик по кнопке Восстановить")
+    public void clickRestoreButton() {
+        driver.findElement(restoreButton).click();
     }
 
     @Step("Ввод значения email")
@@ -44,9 +43,12 @@ public class RegisterPage {
         driver.findElement(passwordField).sendKeys(userPassword);
     }
 
-    @Step("Проверка отображения ошибки")
-    public boolean isErrorDisplayed() {
-        return driver.findElement(errorText).isDisplayed();
+
+    @Step("Проверка отображения кнопки Вход")
+    public boolean isLoginDisplayed() {
+        return driver.findElement(loginButton).isDisplayed();
     }
+
+
 
 }

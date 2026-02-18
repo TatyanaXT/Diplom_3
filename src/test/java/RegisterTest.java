@@ -1,9 +1,10 @@
+import api.User;
 import api.UserActions;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.*;
-import pageObjects.LoginPage;
-import pageObjects.MainPage;
-import pageObjects.RegisterPage;
+import pageobjects.LoginPage;
+import pageobjects.MainPage;
+import pageobjects.RegisterPage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,7 +38,9 @@ public class RegisterTest extends BaseTest {
 
         assertTrue(objLoginPage.isLoginDisplayed());
 
-        Response response = actions.authorizationUser(email, CORRECT_PASSWORD);
+        User user = new User(email, CORRECT_PASSWORD);
+
+        Response response = actions.authorizationUser(user);
         accessToken = actions.getAccessToken(response);
 
 

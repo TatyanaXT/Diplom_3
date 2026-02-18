@@ -1,4 +1,4 @@
-package pageObjects;
+package pageobjects;
 
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
@@ -14,9 +14,7 @@ public class MainPage {
     private final By bunButton = By.xpath("//span[contains(text(),'Булки')]");
     private final By sauceButton = By.xpath("//span[contains(text(),'Соусы')]");
     private final By fillingButton = By.xpath("//span[contains(text(),'Начинки')]");
-    private final By bunText = By.xpath("//h2[contains(text(),'Булки')]");
-    private final By sauceText = By.xpath("//h2[contains(text(),'Соусы')]");
-    private final By fillingText = By.xpath("//h2[contains(text(),'Начинки')]");
+    private final By activeTab = By.xpath("//div[contains(@class,'tab_tab_type_current')]");
 
 
 
@@ -51,17 +49,20 @@ public class MainPage {
 
     @Step("Проверка отображения раздела Булки")
     public boolean isBunDisplayed() {
-        return driver.findElement(bunText).isDisplayed();
+        String text = driver.findElement(activeTab).getText();
+        return text.equals("Булки");
     }
 
     @Step("Проверка отображения раздела Соусы")
     public boolean isSauceDisplayed() {
-        return driver.findElement(sauceText).isDisplayed();
+        String text = driver.findElement(activeTab).getText();
+        return text.equals("Соусы");
     }
 
     @Step("Проверка отображения раздела Начинки")
     public boolean isFillingDisplayed() {
-        return driver.findElement(fillingText).isDisplayed();
+        String text = driver.findElement(activeTab).getText();
+        return text.equals("Начинки");
     }
 
     @Step("Проверка отображения кнопки Оформить заказ")

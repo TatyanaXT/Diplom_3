@@ -1,7 +1,8 @@
+import api.User;
 import api.UserActions;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.*;
-import pageObjects.*;
+import pageobjects.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,9 +20,9 @@ public class LoginTest extends BaseTest {
     @BeforeAll
     @DisplayName("Создание тестового пользователя")
     public static void createUser() {
+        User user = new User(email, CORRECT_PASSWORD, CORRECT_NAME);
 
-        Response response = userActions.createUser(
-                email, CORRECT_PASSWORD, CORRECT_NAME);
+        Response response = userActions.createUser(user);
         accessToken = userActions.getAccessToken(response);
     }
 
